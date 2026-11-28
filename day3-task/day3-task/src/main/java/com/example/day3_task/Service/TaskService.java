@@ -1,6 +1,6 @@
 package com.example.day3_task.Service;
 
-import com.example.day3_task.Entity.Task;
+import com.example.day3_task.Model.Task;
 import com.example.day3_task.Repository.TaskRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;

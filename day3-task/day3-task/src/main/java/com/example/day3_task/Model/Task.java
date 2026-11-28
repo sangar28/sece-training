@@ -1,4 +1,4 @@
-package com.example.day3_task.Entity;
+package com.example.day3_task.Model;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;

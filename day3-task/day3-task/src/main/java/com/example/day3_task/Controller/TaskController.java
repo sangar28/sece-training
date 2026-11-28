@@ -1,6 +1,6 @@
 package com.example.day3_task.Controller;
 
-import com.example.day3_task.Entity.Task;
+import com.example.day3_task.Model.Task;
 import com.example.day3_task.Service.TaskService;
 import lombok.AllArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
