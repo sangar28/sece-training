@@ -1,8 +1,11 @@
 package com.example.day6_taskFlow.Service;
 
 import com.example.day6_taskFlow.Model.Task;
+import com.example.day6_taskFlow.Model.User;
 import com.example.day6_taskFlow.Repository.TaskRepository;
+import com.example.day6_taskFlow.Repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -13,7 +16,19 @@ public class TaskService {
 
     @Autowired
     TaskRepository taskRepository;
+
+    @Autowired
+    UserRepository userRepository;
     public Task createTask(Task task) {
+
+        String email = SecurityContextHolder
+                .getContext()
+                .getAuthentication()
+                .getName();
+
+        User user = userRepository.findByEmail(email).orElseThrow(() -> new RuntimeException("User Not Found!"));
+
+        task.setUser(user);
         return  taskRepository.save(task);
     }
 
